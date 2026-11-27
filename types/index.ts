@@ -34,6 +34,7 @@ export interface Agent {
   provider: AIProvider
   is_active: boolean
   total_messages: number
+  greeting_message: string | null
   created_at: string
   updated_at: string
 }

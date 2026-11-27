@@ -73,7 +73,7 @@ export function AgentCard({ agent, onDelete, onToggle }: AgentCardProps) {
               </Link>
               <button
                 onClick={() => {
-                  const url = `${window.location.origin}/agents/${agent.id}`
+                  const url = `${window.location.origin}/chat/${agent.id}`
                   navigator.clipboard.writeText(url).catch(() => {})
                   toast.success('Lien copié !')
                   setMenuOpen(false)
