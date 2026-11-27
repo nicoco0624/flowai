@@ -224,9 +224,26 @@ function escapeHtml(text: string): string {
 function formatContent(content: string): string {
   const escaped = escapeHtml(content)
   return escaped
+    // Code blocks (``` ... ```)
+    .replace(/```[\w]*\n?([\s\S]*?)```/g, '<pre class="code-block"><code>$1</code></pre>')
+    // Bold
     .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-    .replace(/`(.*?)`/g, '<code>$1</code>')
-    .replace(/\n/g, '<br/>')
+    // Italic
+    .replace(/\*(.*?)\*/g, '<em>$1</em>')
+    // Inline code
+    .replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>')
+    // Headers
+    .replace(/^### (.*$)/gm, '<h3 class="chat-h3">$1</h3>')
+    .replace(/^## (.*$)/gm, '<h2 class="chat-h2">$1</h2>')
+    .replace(/^# (.*$)/gm, '<h1 class="chat-h1">$1</h1>')
+    // Unordered list items
+    .replace(/^\s*[-*] (.+)/gm, '<li class="chat-li">$1</li>')
+    // Wrap consecutive <li> in <ul>
+    .replace(/(<li[^>]*>.*<\/li>\n?)+/g, (match) => `<ul class="chat-ul">${match}</ul>`)
+    // Numbered list
+    .replace(/^\d+\. (.+)/gm, '<li class="chat-li">$1</li>')
+    // Line breaks (but not after block elements)
+    .replace(/\n(?!<\/?(pre|ul|li|h[123]))/g, '<br/>')
 }
 
 function ChatMessage({ message }: { message: ChatMessage }) {
