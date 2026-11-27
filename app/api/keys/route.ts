@@ -1,6 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { NextResponse } from 'next/server'
-import { encrypt, decrypt } from '@/lib/encrypt'
+import { encrypt } from '@/lib/encrypt'
 import type { AIProvider } from '@/types'
 
 export async function GET() {
@@ -60,19 +60,3 @@ export async function DELETE(request: Request) {
   return NextResponse.json({ success: true })
 }
 
-export async function getDecryptedKey(userId: string, provider: AIProvider): Promise<string | null> {
-  const supabase = createClient()
-  const { data } = await supabase
-    .from('api_keys')
-    .select('encrypted_key')
-    .eq('user_id', userId)
-    .eq('provider', provider)
-    .single()
-
-  if (!data) return null
-  try {
-    return decrypt(data.encrypted_key)
-  } catch {
-    return null
-  }
-}
