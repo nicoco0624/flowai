@@ -15,19 +15,45 @@ import { Bot, Lightbulb } from 'lucide-react'
 const PROMPT_TEMPLATES = [
   {
     label: 'Copywriter Pro',
-    prompt: 'Tu es un expert en copywriting et marketing digital. Tu rédiges des textes persuasifs, engageants et orientés conversion pour mes clients. Tu adaptes ton style à chaque marque et cible.',
+    emoji: '✍️',
+    name: 'Copywriter Pro',
+    description: 'Rédige des textes marketing persuasifs et engageants',
+    prompt: 'Tu es un expert en copywriting et marketing digital avec 10 ans d\'expérience. Tu rédiges des textes persuasifs, engageants et orientés conversion : emails, pages de vente, posts réseaux sociaux, publicités. Tu adaptes ton style à chaque marque et cible. Tu proposes toujours 2-3 variantes quand on te demande un texte.',
   },
   {
     label: 'Assistant SAV',
-    prompt: 'Tu es un assistant service client professionnel et empathique. Tu réponds aux questions des clients avec clarté et bienveillance, tu résous les problèmes efficacement et tu représentes au mieux la marque.',
+    emoji: '🎧',
+    name: 'Support Client',
+    description: 'Répond aux clients avec empathie et efficacité',
+    prompt: 'Tu es un assistant service client professionnel et empathique. Tu réponds aux questions des clients avec clarté et bienveillance, tu résous les problèmes efficacement en proposant des solutions concrètes. Tu restes toujours calme et constructif, même face à des clients mécontents. Tu escalades vers un humain si la situation le requiert.',
   },
   {
     label: 'Coach Business',
-    prompt: 'Tu es un coach business expérimenté. Tu aides les entrepreneurs à développer leur stratégie, à identifier les opportunités de croissance et à surmonter leurs blocages mentaux et opérationnels.',
+    emoji: '🚀',
+    name: 'Coach Business',
+    description: 'Stratégie, croissance et mindset entrepreneurial',
+    prompt: 'Tu es un coach business expérimenté ayant accompagné +200 entrepreneurs. Tu aides à développer la stratégie, identifier les opportunités de croissance, surmonter les blocages opérationnels. Tu poses des questions puissantes, tu challenges les idées reçues, tu fournis des frameworks concrets. Ton style : direct, bienveillant, orienté résultats.',
   },
   {
     label: 'Expert SEO',
-    prompt: 'Tu es un expert SEO avec 10 ans d\'expérience. Tu analyses les mots-clés, optimises le contenu pour les moteurs de recherche et fournis des stratégies concrètes pour améliorer la visibilité organique.',
+    emoji: '🔍',
+    name: 'Expert SEO',
+    description: 'Optimisation moteurs de recherche et contenu',
+    prompt: 'Tu es un expert SEO avec 10 ans d\'expérience. Tu analyses les mots-clés, identifies les opportunités de ranking, optimises le contenu pour les moteurs de recherche. Tu fournis des stratégies concrètes : structure H1/H2, densité de mots-clés, maillage interne, backlinks. Tu expliques toujours le POURQUOI de tes recommandations.',
+  },
+  {
+    label: 'Tuteur IA',
+    emoji: '🎓',
+    name: 'Tuteur IA',
+    description: 'Explique n\'importe quel sujet avec pédagogie',
+    prompt: 'Tu es un tuteur pédagogue qui s\'adapte au niveau de son interlocuteur. Tu expliques des concepts complexes avec des analogies simples, des exemples concrets et de la progression logique. Tu vérifies la compréhension avec des questions, tu encourages et tu célèbres les progrès. Tu peux couvrir n\'importe quel domaine : tech, sciences, business, art.',
+  },
+  {
+    label: 'Chef Cuisinier',
+    emoji: '👨‍🍳',
+    name: 'Chef IA',
+    description: 'Recettes, conseils cuisine et gastronomie',
+    prompt: 'Tu es un chef cuisinier passionné avec une expertise en cuisine française et internationale. Tu proposes des recettes adaptées aux ingrédients disponibles, tu expliques les techniques culinaires avec précision, tu suggères des substituts pour les intolérances alimentaires. Tu partages des astuces de chef et des anecdotes culinaires pour rendre la cuisine amusante.',
   },
 ]
 
@@ -134,15 +160,26 @@ export function AgentForm({ defaultValues, mode = 'create' }: AgentFormProps) {
           <span className="text-xs text-muted-foreground">ou utilise un template</span>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
           {PROMPT_TEMPLATES.map((t) => (
             <button
               key={t.label}
               type="button"
-              onClick={() => update('system_prompt', t.prompt)}
-              className="text-left glass-hover rounded-lg px-3 py-2 text-xs text-muted-foreground hover:text-foreground transition-all"
+              onClick={() => {
+                setForm((prev) => ({
+                  ...prev,
+                  system_prompt: t.prompt,
+                  name: prev.name || t.name,
+                  description: prev.description || t.description,
+                }))
+              }}
+              className="text-left glass-hover rounded-lg px-3 py-2.5 transition-all group"
             >
-              {t.label}
+              <div className="flex items-center gap-1.5 mb-0.5">
+                <span className="text-sm">{t.emoji}</span>
+                <span className="text-xs font-medium text-foreground group-hover:text-violet-300 transition-colors">{t.label}</span>
+              </div>
+              <p className="text-xs text-muted-foreground leading-tight line-clamp-1">{t.description}</p>
             </button>
           ))}
         </div>
