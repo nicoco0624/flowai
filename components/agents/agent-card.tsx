@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { Bot, MessageSquare, MoreVertical, Trash2, Settings, Play, Pause } from 'lucide-react'
+import { Bot, MessageSquare, MoreVertical, Trash2, Settings, Play, Pause, Link2 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { formatRelativeTime } from '@/lib/utils'
@@ -71,6 +71,18 @@ export function AgentCard({ agent, onDelete, onToggle }: AgentCardProps) {
                 <Settings className="h-4 w-4" />
                 Paramètres
               </Link>
+              <button
+                onClick={() => {
+                  const url = `${window.location.origin}/agents/${agent.id}`
+                  navigator.clipboard.writeText(url).catch(() => {})
+                  toast.success('Lien copié !')
+                  setMenuOpen(false)
+                }}
+                className="flex items-center gap-2 px-4 py-2.5 w-full text-sm text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors"
+              >
+                <Link2 className="h-4 w-4" />
+                Copier le lien
+              </button>
               <button
                 onClick={() => { onToggle(agent.id, !agent.is_active); setMenuOpen(false) }}
                 className="flex items-center gap-2 px-4 py-2.5 w-full text-sm text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors"
