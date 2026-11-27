@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { formatRelativeTime } from '@/lib/utils'
 import { PLAN_LIMITS } from '@/types'
+import { MessagesChart } from '@/components/dashboard/messages-chart'
 import type { Profile, Agent, Plan } from '@/types'
 
 export default async function DashboardPage() {
@@ -124,6 +125,11 @@ export default async function DashboardPage() {
             </Button>
           </div>
         </div>
+      )}
+
+      {/* Messages chart */}
+      {agentList.some((a) => a.total_messages > 0) && (
+        <MessagesChart agents={agentList} />
       )}
 
       {/* Recent Agents */}
