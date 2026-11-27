@@ -26,6 +26,7 @@ export default function SettingsPage() {
   const [savingKey, setSavingKey] = useState<AIProvider | null>(null)
   const [plan, setPlan] = useState<any>(null)
   const [loadingCheckout, setLoadingCheckout] = useState<string | null>(null)
+  const [loadingPortal, setLoadingPortal] = useState(false)
 
   useEffect(() => {
     fetchProfile()
@@ -90,6 +91,18 @@ export default function SettingsPage() {
       setSavedKeys((prev) => ({ ...prev, [provider]: false }))
       toast.success(`Clé ${provider} supprimée`)
     }
+  }
+
+  async function handlePortal() {
+    setLoadingPortal(true)
+    const res = await fetch('/api/stripe/portal', { method: 'POST' })
+    if (res.ok) {
+      const { url } = await res.json()
+      window.location.href = url
+    } else {
+      toast.error('Erreur lors de l\'ouverture du portail Stripe')
+    }
+    setLoadingPortal(false)
   }
 
   async function handleCheckout(planKey: string) {
@@ -221,11 +234,18 @@ export default function SettingsPage() {
                 {plan === 'pro' ? '✨ Pro' : plan === 'starter' ? '🚀 Starter' : 'Aucun plan'}
               </p>
             </div>
-            {plan !== 'none' && (
-              <Badge variant={plan === 'pro' ? 'gradient' : 'default'}>
-                {plan === 'pro' ? 'Pro' : 'Starter'}
-              </Badge>
-            )}
+            <div className="flex items-center gap-2">
+              {plan !== 'none' && (
+                <Badge variant={plan === 'pro' ? 'gradient' : 'default'}>
+                  {plan === 'pro' ? 'Pro' : 'Starter'}
+                </Badge>
+              )}
+              {(plan === 'starter' || plan === 'pro') && (
+                <Button size="sm" variant="ghost" loading={loadingPortal} onClick={handlePortal} className="text-xs">
+                  Gérer →
+                </Button>
+              )}
+            </div>
           </div>
         </div>
 

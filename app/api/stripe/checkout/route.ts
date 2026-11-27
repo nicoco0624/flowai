@@ -32,7 +32,7 @@ export async function POST(request: Request) {
     mode: 'subscription',
     payment_method_types: ['card'],
     line_items: [{ price: selectedPlan.priceId, quantity: 1 }],
-    success_url: `${appUrl}/dashboard?upgraded=true`,
+    success_url: `${appUrl}/settings/success`,
     cancel_url: `${appUrl}/settings#billing`,
     metadata: { supabase_user_id: user.id, plan },
     subscription_data: { metadata: { supabase_user_id: user.id, plan } },
