@@ -15,6 +15,7 @@ export default function AgentsPage() {
   const [agents, setAgents] = useState<Agent[]>([])
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
+  const [filter, setFilter] = useState<'all' | 'active' | 'inactive'>('all')
   const [plan, setPlan] = useState<Plan>('none')
 
   useEffect(() => {
@@ -53,10 +54,12 @@ export default function AgentsPage() {
     }
   }
 
-  const filtered = agents.filter((a) =>
-    a.name.toLowerCase().includes(search.toLowerCase()) ||
-    a.description?.toLowerCase().includes(search.toLowerCase())
-  )
+  const filtered = agents.filter((a) => {
+    const matchSearch = a.name.toLowerCase().includes(search.toLowerCase()) ||
+      a.description?.toLowerCase().includes(search.toLowerCase())
+    const matchFilter = filter === 'all' || (filter === 'active' ? a.is_active : !a.is_active)
+    return matchSearch && matchFilter
+  })
 
   const limits = PLAN_LIMITS[plan]
   const canCreate = limits.agents === Infinity || agents.length < limits.agents
@@ -84,14 +87,31 @@ export default function AgentsPage() {
       </div>
 
       {agents.length > 0 && (
-        <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input
-            placeholder="Rechercher un agent..."
-            className="pl-9"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
+        <div className="flex gap-3 flex-col sm:flex-row">
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Input
+              placeholder="Rechercher un agent..."
+              className="pl-9"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
+          <div className="flex gap-1 glass rounded-lg p-1">
+            {(['all', 'active', 'inactive'] as const).map((f) => (
+              <button
+                key={f}
+                onClick={() => setFilter(f)}
+                className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
+                  filter === f
+                    ? 'bg-white/10 text-foreground'
+                    : 'text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                {f === 'all' ? 'Tous' : f === 'active' ? 'Actifs' : 'Inactifs'}
+              </button>
+            ))}
+          </div>
         </div>
       )}
 
