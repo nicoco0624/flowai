@@ -13,11 +13,13 @@ export function Footer() {
             <span className="font-bold gradient-text">FlowAI</span>
           </div>
 
-          <div className="flex items-center gap-6 text-sm text-muted-foreground">
-            <Link href="/login" className="hover:text-foreground transition-colors">Connexion</Link>
-            <Link href="/signup" className="hover:text-foreground transition-colors">Inscription</Link>
+          <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-muted-foreground">
+            <a href="#features" className="hover:text-foreground transition-colors">Fonctionnalités</a>
+            <a href="#how-it-works" className="hover:text-foreground transition-colors">Comment ça marche</a>
             <a href="#pricing" className="hover:text-foreground transition-colors">Tarifs</a>
+            <a href="#faq" className="hover:text-foreground transition-colors">FAQ</a>
             <a href="mailto:support@flowai.fr" className="hover:text-foreground transition-colors">Contact</a>
+            <Link href="/login" className="hover:text-foreground transition-colors">Connexion</Link>
           </div>
 
           <p className="text-sm text-muted-foreground">

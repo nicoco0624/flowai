@@ -6,13 +6,30 @@ import './globals.css'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'FlowAI — Génère des revenus automatiques avec l\'IA',
-  description: 'Crée des agents IA qui travaillent pour toi 24h/24. Connecte OpenAI, Claude ou Gemini et génère des revenus automatiquement.',
-  keywords: ['IA', 'agent IA', 'revenu passif', 'automatisation', 'SaaS'],
+  title: {
+    default: 'FlowAI — Agents IA qui génèrent des revenus automatiques',
+    template: '%s | FlowAI',
+  },
+  description: 'Crée des agents IA en 2 minutes. Connecte OpenAI GPT-4o, Claude ou Gemini. Génère des revenus automatiques 24h/24 sans coder.',
+  keywords: ['agent IA', 'revenus passifs', 'automatisation IA', 'SaaS IA', 'OpenAI', 'Claude', 'Gemini', 'GPT', 'chatbot IA', 'BYOK'],
+  authors: [{ name: 'FlowAI' }],
+  creator: 'FlowAI',
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://flowai.vercel.app'),
   openGraph: {
-    title: 'FlowAI',
-    description: 'Génère des revenus automatiques avec l\'IA',
+    title: 'FlowAI — Agents IA qui génèrent des revenus automatiques',
+    description: 'Crée des agents IA en 2 minutes. Génère des revenus automatiques 24h/24 sans coder.',
     type: 'website',
+    locale: 'fr_FR',
+    siteName: 'FlowAI',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'FlowAI — Agents IA qui génèrent des revenus automatiques',
+    description: 'Crée des agents IA en 2 minutes. Génère des revenus automatiques 24h/24 sans coder.',
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 }
 
