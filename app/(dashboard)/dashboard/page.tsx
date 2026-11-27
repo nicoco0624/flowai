@@ -5,7 +5,8 @@ import { Bot, MessageSquare, TrendingUp, Zap, ArrowRight, Plus } from 'lucide-re
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { formatRelativeTime } from '@/lib/utils'
-import type { Profile, Agent } from '@/types'
+import { PLAN_LIMITS } from '@/types'
+import type { Profile, Agent, Plan } from '@/types'
 
 export default async function DashboardPage() {
   const supabase = createClient()
@@ -19,6 +20,11 @@ export default async function DashboardPage() {
 
   const p = profile as Profile | null
   const agentList = (agents || []) as Agent[]
+  const plan = (p?.plan || 'none') as Plan
+  const limits = PLAN_LIMITS[plan]
+  const totalMessages = agentList.reduce((s, a) => s + a.total_messages, 0)
+  const msgPct = limits.messages === Infinity ? 0 : Math.min(100, Math.round((totalMessages / limits.messages) * 100))
+  const agentPct = limits.agents === Infinity ? 0 : Math.min(100, Math.round((agentList.length / limits.agents) * 100))
 
   const stats = [
     {
@@ -68,6 +74,36 @@ export default async function DashboardPage() {
           </div>
         ))}
       </div>
+
+      {/* Plan usage bars (Starter only) */}
+      {plan === 'starter' && (
+        <div className="glass rounded-xl p-5 space-y-4">
+          <h2 className="text-sm font-semibold text-foreground">Utilisation du plan Starter</h2>
+          <div className="space-y-3">
+            <div>
+              <div className="flex justify-between text-xs text-muted-foreground mb-1.5">
+                <span>Agents</span>
+                <span>{agentList.length} / {limits.agents}</span>
+              </div>
+              <div className="h-1.5 bg-white/5 rounded-full overflow-hidden">
+                <div className="h-full bg-gradient-to-r from-violet-500 to-blue-500 rounded-full transition-all" style={{ width: `${agentPct}%` }} />
+              </div>
+            </div>
+            <div>
+              <div className="flex justify-between text-xs text-muted-foreground mb-1.5">
+                <span>Messages</span>
+                <span>{totalMessages.toLocaleString('fr-FR')} / {limits.messages.toLocaleString('fr-FR')}</span>
+              </div>
+              <div className="h-1.5 bg-white/5 rounded-full overflow-hidden">
+                <div className={`h-full rounded-full transition-all ${msgPct > 80 ? 'bg-gradient-to-r from-orange-500 to-red-500' : 'bg-gradient-to-r from-violet-500 to-blue-500'}`} style={{ width: `${msgPct}%` }} />
+              </div>
+            </div>
+          </div>
+          {msgPct > 80 && (
+            <p className="text-xs text-orange-400">Tu approches de ta limite mensuelle. <Link href="/settings#billing" className="underline hover:text-orange-300">Passe au Pro →</Link></p>
+          )}
+        </div>
+      )}
 
       {/* Plan banner */}
       {p?.plan === 'none' && (

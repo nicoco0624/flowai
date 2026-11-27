@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { Bot, MessageSquare, MoreVertical, Trash2, PenLine, Play, Pause } from 'lucide-react'
+import { Bot, MessageSquare, MoreVertical, Trash2, Settings, Play, Pause } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { formatRelativeTime } from '@/lib/utils'
@@ -63,6 +63,14 @@ export function AgentCard({ agent, onDelete, onToggle }: AgentCardProps) {
           </button>
           {menuOpen && (
             <div className="absolute right-0 top-8 glass-strong rounded-xl border border-white/10 shadow-2xl z-10 w-44 overflow-hidden">
+              <Link
+                href={`/agents/${agent.id}/settings`}
+                onClick={() => setMenuOpen(false)}
+                className="flex items-center gap-2 px-4 py-2.5 w-full text-sm text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors"
+              >
+                <Settings className="h-4 w-4" />
+                Paramètres
+              </Link>
               <button
                 onClick={() => { onToggle(agent.id, !agent.is_active); setMenuOpen(false) }}
                 className="flex items-center gap-2 px-4 py-2.5 w-full text-sm text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors"

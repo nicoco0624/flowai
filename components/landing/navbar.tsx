@@ -33,8 +33,8 @@ export function LandingNavbar() {
 
         <div className="hidden md:flex items-center gap-6 text-sm text-muted-foreground">
           <a href="#features" className="hover:text-foreground transition-colors">Fonctionnalités</a>
+          <a href="#how-it-works" className="hover:text-foreground transition-colors">Comment ça marche</a>
           <a href="#pricing" className="hover:text-foreground transition-colors">Tarifs</a>
-          <a href="#faq" className="hover:text-foreground transition-colors">FAQ</a>
         </div>
 
         <div className="hidden md:flex items-center gap-3">
@@ -57,6 +57,7 @@ export function LandingNavbar() {
       {mobileOpen && (
         <div className="md:hidden glass border-t border-white/5 mt-3 p-4 flex flex-col gap-3">
           <a href="#features" className="text-sm text-muted-foreground hover:text-foreground py-2" onClick={() => setMobileOpen(false)}>Fonctionnalités</a>
+          <a href="#how-it-works" className="text-sm text-muted-foreground hover:text-foreground py-2" onClick={() => setMobileOpen(false)}>Comment ça marche</a>
           <a href="#pricing" className="text-sm text-muted-foreground hover:text-foreground py-2" onClick={() => setMobileOpen(false)}>Tarifs</a>
           <div className="flex flex-col gap-2 pt-2 border-t border-white/5">
             <Button variant="secondary" size="sm" asChild><Link href="/login">Connexion</Link></Button>
