@@ -139,14 +139,15 @@ export function ChatInterface({ agent, conversationId, initialMessages }: ChatIn
       {/* Messages */}
       <div className="flex-1 overflow-y-auto p-4 space-y-4 glass">
         {messages.length === 0 && !loading && (
-          <div className="flex flex-col items-center justify-center h-full text-center">
-            <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-violet-500/20 to-pink-500/20 flex items-center justify-center mb-3">
-              <Bot className="h-6 w-6 text-violet-400" />
+          <div className="flex gap-3">
+            <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-violet-500 to-pink-500 flex items-center justify-center flex-shrink-0">
+              <Bot className="h-4 w-4 text-white" />
             </div>
-            <p className="font-medium text-foreground mb-1">Commence la conversation</p>
-            <p className="text-sm text-muted-foreground max-w-xs">
-              Envoie un message pour interagir avec {agent.name}
-            </p>
+            <div className="max-w-[85%] glass rounded-xl p-4 text-sm text-foreground animate-fade-in">
+              <div className="prose-chat">
+                {agent.greeting_message || `Bonjour ! Je suis ${agent.name}. Comment puis-je vous aider aujourd'hui ?`}
+              </div>
+            </div>
           </div>
         )}
 
