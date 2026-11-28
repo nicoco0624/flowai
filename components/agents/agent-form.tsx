@@ -69,6 +69,7 @@ export function AgentForm({ defaultValues, mode = 'create' }: AgentFormProps) {
     name: defaultValues?.name || '',
     description: defaultValues?.description || '',
     system_prompt: defaultValues?.system_prompt || '',
+    greeting_message: defaultValues?.greeting_message || '',
     model: (defaultValues?.model || 'gpt-4o') as AIModel,
   })
 
@@ -147,6 +148,16 @@ export function AgentForm({ defaultValues, mode = 'create' }: AgentFormProps) {
             value={form.description}
             onChange={(e) => update('description', e.target.value)}
           />
+        </div>
+        <div className="space-y-1.5">
+          <Label htmlFor="greeting_message">Message de bienvenue (optionnel)</Label>
+          <Input
+            id="greeting_message"
+            placeholder={`Bonjour ! Je suis ${form.name || 'votre assistant'}. Comment puis-je vous aider ?`}
+            value={form.greeting_message}
+            onChange={(e) => update('greeting_message', e.target.value)}
+          />
+          <p className="text-xs text-muted-foreground">Premier message affiché aux visiteurs sur le chat public</p>
         </div>
       </div>
 

@@ -42,7 +42,7 @@ export async function POST(request: Request) {
   }
 
   const body = await request.json()
-  const { name, description, system_prompt, model, provider } = body
+  const { name, description, system_prompt, greeting_message, model, provider } = body
 
   if (!name?.trim() || !system_prompt?.trim() || !model) {
     return NextResponse.json({ error: 'Champs requis manquants' }, { status: 400 })
@@ -55,6 +55,7 @@ export async function POST(request: Request) {
       name: name.trim(),
       description: description?.trim() || null,
       system_prompt: system_prompt.trim(),
+      greeting_message: greeting_message?.trim() || null,
       model: model as AIModel,
       provider: provider as AIProvider,
       is_active: true,

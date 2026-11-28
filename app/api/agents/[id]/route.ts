@@ -23,7 +23,7 @@ export async function PATCH(request: Request, { params }: { params: { id: string
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
   const body = await request.json()
-  const allowed = ['name', 'description', 'system_prompt', 'model', 'provider', 'is_active']
+  const allowed = ['name', 'description', 'system_prompt', 'greeting_message', 'model', 'provider', 'is_active']
   const updates: Record<string, unknown> = {}
   for (const key of allowed) {
     if (body[key] !== undefined) updates[key] = body[key]
