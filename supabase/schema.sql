@@ -26,6 +26,7 @@ CREATE TABLE IF NOT EXISTS agents (
   provider TEXT NOT NULL DEFAULT 'openai' CHECK (provider IN ('openai', 'anthropic', 'google')),
   is_active BOOLEAN DEFAULT true,
   total_messages INTEGER DEFAULT 0,
+  greeting_message TEXT,
   created_at TIMESTAMPTZ DEFAULT NOW(),
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
