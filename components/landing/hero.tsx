@@ -11,16 +11,16 @@ export function Hero() {
       <div className="absolute top-1/3 left-1/4 w-[400px] h-[400px] rounded-full bg-blue-600/10 blur-[100px] pointer-events-none" />
       <div className="absolute top-1/3 right-1/4 w-[400px] h-[400px] rounded-full bg-pink-600/10 blur-[100px] pointer-events-none" />
 
-      <div className="relative z-10 text-center max-w-4xl mx-auto animate-fade-in">
+      <div className="relative z-10 text-center max-w-4xl mx-auto">
         {/* Badge */}
-        <div className="inline-flex items-center gap-2 glass rounded-full px-4 py-2 text-sm text-muted-foreground mb-8 border border-white/10">
+        <div className="inline-flex items-center gap-2 glass rounded-full px-4 py-2 text-sm text-muted-foreground mb-8 border border-white/10 animate-fade-in">
           <Sparkles className="h-3.5 w-3.5 text-violet-400" />
           <span>L'IA qui travaille à ta place, 24h/24</span>
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
         </div>
 
         {/* Title */}
-        <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-6 leading-tight">
+        <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-6 leading-tight animate-fade-in-delay-1">
           Génère des revenus{' '}
           <span className="gradient-text">automatiques</span>
           <br />
@@ -28,13 +28,13 @@ export function Hero() {
         </h1>
 
         {/* Subtitle */}
-        <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed">
+        <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed animate-fade-in-delay-2">
           Crée des agents IA en quelques clics. Connecte OpenAI, Claude ou Gemini.
           Laisse l'IA générer des revenus pendant que tu dors.
         </p>
 
         {/* CTA */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16 animate-fade-in-delay-3">
           <Button size="xl" asChild className="w-full sm:w-auto">
             <Link href="/signup">
               Lancer mon agent IA
@@ -49,7 +49,7 @@ export function Hero() {
         </div>
 
         {/* Social proof */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-6 text-sm text-muted-foreground">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-6 text-sm text-muted-foreground animate-fade-in-delay-4">
           <div className="flex items-center gap-2">
             <TrendingUp className="h-4 w-4 text-emerald-400" />
             <span>+500 agents créés cette semaine</span>
